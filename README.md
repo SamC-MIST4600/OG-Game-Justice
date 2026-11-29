@@ -1,6 +1,6 @@
 # OG Game Justice
 
-My app helps Game Studios decide which old games deserve continued developer support/ a remastered edition by sorting to games only order than 10 years than comparing ratings, playtime, revenue, and owners.
+A python app helps Game Developers decide which old games deserve continued updates and developer support/ a remastered edition by sorting old games to find the most popular and profitable.
 
 > A course project for **MIST 4600: Computer Programming in Business** at the University of Georgia's Terry College of Business (Fall 2026).
 
