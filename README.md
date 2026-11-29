@@ -11,6 +11,8 @@ Many game developers suffer from scarcity. Studios only have so many engineers a
 
 My app gives data insights that help game developers see which old games are still popular and profitable using the steam games data source. Without the insights from my app many game developers would be making operation decisions without concrete data.
 
+My app helps Game Developers decide which old games deserve continued updates and developer support/ a remastered edition by sorting games older than 10 years by: ratings, playtime, and 
+
 ## What it does
 My app answers three questions:
 **1. Release_year:** How many games are more than 10 years old
