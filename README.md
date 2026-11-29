@@ -9,15 +9,18 @@ A python app helps Game Developers decide which old games deserve continued upda
 ## Problem
 Many game developers suffer from scarcity. Studios only have so many engineers and storage capacity, because of this many old games, despite their popularity lose developer support.
 
-My app gives data insights that help game developers see which old games are still popular and profitable using the steam games data source. Without the insights from my app many game developers would be making operation decisions without concrete data.
+OG Game Justice gives data insights that help game developers see which old games are still popular and profitable using the steam games data source. Without the insights from my app many game developers would be making operation decisions without concrete data.
 
-My app helps Game Developers decide which old games deserve continued updates and developer support/ a remastered edition by sorting games older than 10 years by: ratings, playtime, and 
+**My app helps Game Developers decide which old games deserve continued updates and developer support/ a remastered edition by sorting the top 20 games older than 10 years by ratings, playtime, and average revenue.**
 
 ## What it does
 My app answers three questions:
-**1. Release_year:** How many games are more than 10 years old
-**2. Ratings:** Of these games, what are the top ten by ratings?
-**3. Playtime:** Of these games, what are the top ten by playtime?
+
+| # | Sub-question | How the app answers it |
+|---|---|---|
+| 1 | **Ratings:** how many well-known games are rated for all ages, and how do their reviews compare with age-rated games? | Groups every game by its minimum age, keeps games with at least 100,000 reviews, and compares the groups' positive reviews (pandas) |
+| 2 | **Mac:** of the well-reviewed all-ages games, how many run on a Mac? | Keeps all-ages games with at least 90% positive reviews and counts how many run on a Mac (pandas) |
+| 3 | **Together:** can a family play each shortlisted game together on one computer, only online, or only alone? | Sends each game's store description to Gemini and accepts only three answers: couch, online, or solo |
 
 ## Data
 The [Steam Games Dataset](https://www.kaggle.com/datasets/artermiloff/steam-games-dataset) on Kaggle, collected in March 2025. The dataset is shared under the MIT License by its creator, artermiloff. This repo uses `steam_games.csv`, a smaller file made for the course: the 1,000 games with the most reviews.
