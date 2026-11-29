@@ -19,8 +19,7 @@ My app answers three questions:
 | # | Sub-question | How the app answers it |
 |---|---|---|
 | 1 | **Ratings:** Of games older than 10 years for a chosen developer, what are the top games sorted by rating? | Defines a function top_old_games_ratings, creates old_developer_games dataframe of games older than 10 years for select developer, and sorts old_developer_games by pct_pos_total. (pandas) |
-| 2 | **Average Playtime Hours:** Of games older than 10 years for a chosen developer, what are the top games sorted by average playtime hours? | Defines a function top_old_games_playtime and sorts old_developer_games by avg_playtime_hours.
-h at least 90% positive reviews and counts how many run on a Mac (pandas) |
+| 2 | **Average Playtime Hours:** Of games older than 10 years for a chosen developer, what are the top games sorted by average playtime hours? | Defines a function top_old_games_playtime and sorts old_developer_games by avg_playtime_hours. (pandas) |
 | 3 | **Revenue:** Of games older than 10 years for a chosen developer, what are the top games sorted by average playtime hours? Defines a function top_old_games_playtime, creates new column "revenue_est" from game sale price and number of owners, sorts by revenue_est.
 
 can a family play each shortlisted game together on one computer, only online, or only alone? | Sends each game's store description to Gemini and accepts only three answers: couch, online, or solo |
