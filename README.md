@@ -11,14 +11,14 @@ Many game developers suffer from scarcity. Studios only have so many engineers a
 
 OG Game Justice gives data insights that help game developers see which old games are still popular and profitable using the steam games data source. Without the insights from my app many game developers would be making operation decisions without concrete data.
 
-**My app helps Game Developers decide which old games deserve continued updates and developer support/ a remastered edition by sorting the top 20 games older than 10 years by ratings, playtime, and average revenue.**
+**My app helps Game Developers decide which old games deserve continued updates and developer support/ a remastered edition by sorting the top 20 games older than 10 years by ratings using percentage of positive reviews, playtime, and average revenue.**
 
 ## What it does
 My app answers three questions:
 
 | # | Sub-question | How the app answers it |
 |---|---|---|
-| 1 | **Ratings:** how many well-known games are rated for all ages, and how do their reviews compare with age-rated games? | Groups every game by its minimum age, keeps games with at least 100,000 reviews, and compares the groups' positive reviews (pandas) |
+| 1 | **Ratings:** Of games older than 10 years, what are the top 20 games by sorted by steam rating? | Defines a function top_20_old_games, creates old_games dataframe of games older than 10 years, and sorts old_games by pct_pos_total and returns the top 20. (pandas) |
 | 2 | **Mac:** of the well-reviewed all-ages games, how many run on a Mac? | Keeps all-ages games with at least 90% positive reviews and counts how many run on a Mac (pandas) |
 | 3 | **Together:** can a family play each shortlisted game together on one computer, only online, or only alone? | Sends each game's store description to Gemini and accepts only three answers: couch, online, or solo |
 
