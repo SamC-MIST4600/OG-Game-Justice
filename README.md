@@ -7,7 +7,9 @@ A python app helps Game Developers decide which old games deserve continued upda
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/eunsol-cho-uga/family-game-night-picker/blob/main/family_game_night_picker.ipynb)
 
 ## Problem
-Many Game Studios suffer from the issue of constrained resources. Studios only have so many developers and storage capacity, because of this many old games, despite their popularity, lose developer support. My app gives data insights that help Game Studios see which old games are still active using steam's data source. Without my app many Game Studios would be making operation decisions without concrete data. 
+Many game developers suffer from scarcity. Studios only have so many engineers and storage capacity, because of this many old games, despite their popularity lose developer support.
+
+My app gives data insights that help game developers see which old games are still popular and profitable using the steam games data source. Without the insights from my app many game developers would be making operation decisions without concrete data.
 
 ## What it does
 My app answers three questions:
