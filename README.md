@@ -18,9 +18,12 @@ My app answers three questions:
 
 | # | Sub-question | How the app answers it |
 |---|---|---|
-| 1 | **Ratings:** Of games older than 10 years, what are the top 20 games by sorted by steam rating? | Defines a function top_20_old_games, creates old_games dataframe of games older than 10 years, and sorts old_games by pct_pos_total and returns the top 20. (pandas) |
-| 2 | **Mac:** of the well-reviewed all-ages games, how many run on a Mac? | Keeps all-ages games with at least 90% positive reviews and counts how many run on a Mac (pandas) |
-| 3 | **Together:** can a family play each shortlisted game together on one computer, only online, or only alone? | Sends each game's store description to Gemini and accepts only three answers: couch, online, or solo |
+| 1 | **Ratings:** Of games older than 10 years for a chosen developer, what are the top games sorted by rating? | Defines a function top_old_games_ratings, creates old_developer_games dataframe of games older than 10 years for select developer, and sorts old_developer_games by pct_pos_total. (pandas) |
+| 2 | **Average Playtime Hours:** Of games older than 10 years for a chosen developer, what are the top games sorted by average playtime hours? | Defines a function top_old_games_playtime and sorts old_developer_games by avg_playtime_hours.
+h at least 90% positive reviews and counts how many run on a Mac (pandas) |
+| 3 | **Revenue:** Of games older than 10 years for a chosen developer, what are the top games sorted by average playtime hours? Defines a function top_old_games_playtime, creates new column "revenue_est" from game sale price and number of owners, sorts by revenue_est.
+
+can a family play each shortlisted game together on one computer, only online, or only alone? | Sends each game's store description to Gemini and accepts only three answers: couch, online, or solo |
 
 ## Data
 The [Steam Games Dataset](https://www.kaggle.com/datasets/artermiloff/steam-games-dataset) on Kaggle, collected in March 2025. The dataset is shared under the MIT License by its creator, artermiloff. This repo uses `steam_games.csv`, a smaller file made for the course: the 1,000 games with the most reviews.
