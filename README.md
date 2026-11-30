@@ -4,7 +4,7 @@ A python app helps Game Developers decide which old games deserve continued upda
 
 > A course project for **MIST 4600: Computer Programming in Business** at the University of Georgia's Terry College of Business (Fall 2026).
 
-[![Open In Colab](https://colab.research.google.com/github/SamC-MIST4600/OG-Game-Justice/blob/main/OG_Game_Justice.ipynb?authuser=2#scrollTo=KSozo8bRbo-s)
+[![Open In Colab](https://colab.research.google.com/github/SamC-MIST4600/OG-Game-Justice/blob/main/OG_Game_Justice.ipynb)
 
 ## Streamlit Web App (Extra Credit)
 Here is the link to my Streamlit Web App:
