@@ -133,3 +133,37 @@ else:
         st.session_state[vote_key] += 1
 
     st.metric("Votes for this game", st.session_state[vote_key])
+
+    st.subheader("Search for Your Favorite Game")
+
+    search_term = st.text_input("Enter a game name")
+
+    if search_term:
+        matching_games = scored_games[
+            scored_games["name"].str.contains(
+                search_term,
+                case=False,
+                na=False,
+                regex=False,
+            )
+        ]
+
+        if matching_games.empty:
+            st.info(f"No matching older games found for {developer}.")
+        else:
+            st.dataframe(
+                matching_games[
+                    ["name", "release_year", "comprehensive_score"]
+                ].rename(
+                    columns={
+                        "name": "Game Name",
+                        "release_year": "Release Year",
+                        "comprehensive_score": "Comprehensive Score (out of 100)",
+                    }
+                ),
+                hide_index=True,
+            )
+
+st.markdown("---")
+st.subheader("Thank You!")
+st.write("Thank you for visiting OG Game Justice and checking out my project!")
