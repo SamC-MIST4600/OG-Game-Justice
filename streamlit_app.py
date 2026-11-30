@@ -135,21 +135,21 @@ else:
     st.metric("Votes for this game", st.session_state[vote_key])
 
     st.subheader("Search for Your Favorite Game")
+    st.caption("Enter the game's full name as it appears on Steam.")
 
-    search_term = st.text_input("Enter a game name")
+    search_term = st.text_input("Full game name")
 
     if search_term:
         matching_games = scored_games[
-            scored_games["name"].str.contains(
-                search_term,
-                case=False,
-                na=False,
-                regex=False,
-            )
+            scored_games["name"].str.casefold()
+            == search_term.strip().casefold()
         ]
 
         if matching_games.empty:
-            st.info(f"No matching older games found for {developer}.")
+            st.info(
+                f"No exact match found for {developer}. Check the full Steam "
+                "name and make sure the game is in the selected developer's list."
+            )
         else:
             st.dataframe(
                 matching_games[
