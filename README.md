@@ -17,7 +17,7 @@ Many game developers suffer from scarcity. Studios only have so many engineers a
 
 OG Game Justice gives data insights that help game developers see which old games are still popular and profitable using the steam games data source. Without the insights from my app many game developers would be making operation decisions without concrete data.
 
-**My app helps Game Developers decide which old games deserve continued updates and developer support/ a remastered edition by sorting the top 20 games older than 10 years by ratings using percentage of positive reviews, playtime, and average revenue.**
+**My app helps Game Developers decide which old games deserve continued updates and developer support/ a remastered edition by sorting the top games older than 10 years for a chosen developer by ratings using percentage of positive reviews, playtime, and average revenue.**
 
 ## What it does
 My app answers three questions:
