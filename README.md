@@ -34,8 +34,8 @@ With the insights from the three subquestions I answer 2 concluding questions (f
 The [Steam Games Dataset](https://www.kaggle.com/datasets/artermiloff/steam-games-dataset) on Kaggle, collected in March 2025. The dataset is shared under the MIT License by its creator, artermiloff. This repo uses `steam_games.csv`, a smaller file made for the course: the 1,000 games with the most reviews.
 
 ## Built with
-- Python and pandas, in Google Colab
-- Coming soon: my outside tool
+- Python and [pandas](https://pandas.pydata.org/), in Google Colab
+- [Google Gemini API](https://ai.google.dev/) through the `google-genai` library
 
 ## How to run it
 Coming soon
