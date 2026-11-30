@@ -47,7 +47,7 @@ The [Steam Games Dataset](https://www.kaggle.com/datasets/artermiloff/steam-game
 Never type your Gemini key into the notebook: this repository is public.
 
 ## Example output
-For game_developer = "Valve"
+For `game_developer = "Valve"`
 
 *Subquestion 2:* Of games that are older than 10 years for a game developer, what are the top games by average playtime?
 
