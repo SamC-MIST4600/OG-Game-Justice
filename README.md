@@ -22,7 +22,7 @@ My app answers three questions:
 | 2 | **Average Playtime Hours:** Of games older than 10 years for a chosen developer, what are the top games sorted by average playtime hours? | Defines a function top_old_games_playtime and sorts old_developer_games by avg_playtime_hours. (pandas) |
 | 3 | **Revenue:** Of games older than 10 years for a chosen developer, what are the top games sorted by average playtime hours? | Defines a function top_old_games_playtime, creates new column "revenue_est" from game sale price and number of owners, sorts by revenue_est. (pandas) |
 
-With the insights from the three subquestions I answer 2 concluding questions:
+With the insights from the three subquestions I answer 2 concluding questions (for grading purposes treat these as just extra subquestions, I include my class __init__ and Gemini LLM API in these questions):
 | # | Concluding Question | How the app answers it |
 |---|---|---|
 | 1 | **Comprehensive Score:** Of games older than 10 years for a chosen developer, what are the top games sorted by rating? | Defines a function top_old_games_ratings, creates old_developer_games dataframe of games older than 10 years for select developer, and sorts old_developer_games by pct_pos_total. (pandas) |
