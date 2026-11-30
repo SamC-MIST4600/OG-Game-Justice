@@ -18,15 +18,16 @@ My app answers three questions:
 
 | # | Sub-question | How the app answers it |
 |---|---|---|
-| 1 | **Ratings:** Of games older than 10 years for a chosen developer, what are the top games sorted by rating? | Defines a function top_old_games_ratings, creates old_developer_games dataframe of games older than 10 years for select developer, and sorts old_developer_games by pct_pos_total. (pandas) |
-| 2 | **Average Playtime Hours:** Of games older than 10 years for a chosen developer, what are the top games sorted by average playtime hours? | Defines a function top_old_games_playtime and sorts old_developer_games by avg_playtime_hours. (pandas) |
-| 3 | **Revenue:** Of games older than 10 years for a chosen developer, what are the top games sorted by average playtime hours? | Defines a function top_old_games_playtime, creates new column "revenue_est" from game sale price and number of owners, sorts by revenue_est. (pandas) |
+| 1 | **Ratings:** Of games older than 10 years for a chosen developer, what are the top games sorted by rating? | Defines a function, creates new dataframe of games older than 10 years for select developer, and sorts that dataframe by pct_pos_total. (pandas) |
+| 2 | **Average Playtime Hours:** Of games older than 10 years for a chosen developer, what are the top games sorted by average playtime hours? | Defines a function and sorts created dataframe by avg_playtime_hours. (pandas) |
+| 3 | **Revenue:** Of games older than 10 years for a chosen developer, what are the top games sorted by average playtime hours? | Defines a function, creates new column "revenue_est" from game sale price and number of owners, sorts by revenue_est. (pandas) |
 
 With the insights from the three subquestions I answer 2 concluding questions (for grading purposes treat these as just extra subquestions, I include my class __init__ and Gemini LLM API in these questions):
+
 | # | Concluding Question | What it Asks? |
 |---|---|---|
 | 1 | **Comprehensive Score:** | Based on the results first 3 subquestions, what is a comprehensive score out of a 100 of whether a game developer should continue developer support/make a remastered version of an old game? (pandas) |
-| 2 | **Qualitative Analysis:** | Uses Gemini LLM API to provide a qualitative pro and con to the top 3 games by comprehensive score for a chosen game developer. |
+| 2 | **Qualitative Analysis:** | Uses Gemini LLM API to provide a qualitative pro and con to the top 3 games by comprehensive score for a chosen game developer. (pandas) (Gemini)|
 
 
 ## Data
