@@ -80,19 +80,26 @@ else:
     st.subheader("Comprehensive Score")
 
     st.info(
-        "This score compares a developer's older games with one another; it is "
-        "not a percentage chance of success. Each game earns points based on "
-        "how it ranks for positive reviews (40 points), average playtime "
-        "(40 points), and estimated revenue (20 points). A higher score means "
-        "the game performs better overall across these measures compared with "
-        "the developer's other eligible games. The score can help guide "
-        "decisions, but it does not guarantee that a remaster will be successful."
+        "This score is a recommendation based on the three criteria. A score "
+        "closer to 100 means a stronger case for a remaster; a score closer to "
+        "0 means a weaker case. Ratings make up 40 points, average playtime "
+        "40 points, and estimated revenue 20 points. The score compares this "
+        "developer's older games and is not a guarantee of success."
     )
 
+    def normalized_rank(series):
+        ranks = series.rank()
+        rank_range = ranks.max() - ranks.min()
+
+        if rank_range == 0:
+            return pd.Series(0.5, index=series.index)
+
+        return (ranks - ranks.min()) / rank_range
+
     old_games["comprehensive_score"] = (
-        old_games["pct_pos_total"].rank(pct=True) * 40
-        + old_games["avg_playtime_hours"].rank(pct=True) * 40
-        + old_games["revenue_est"].rank(pct=True) * 20
+        normalized_rank(old_games["pct_pos_total"]) * 40
+        + normalized_rank(old_games["avg_playtime_hours"]) * 40
+        + normalized_rank(old_games["revenue_est"]) * 20
     )
 
     scored_games = old_games.sort_values(
