@@ -25,7 +25,7 @@ My app answers three questions:
 With the insights from the three subquestions I answer 2 concluding questions (for grading purposes treat these as just extra subquestions, I include my class __init__ and Gemini LLM API in these questions):
 | # | Concluding Question | How the app answers it |
 |---|---|---|
-| 1 | **Comprehensive Score:** Of games older than 10 years for a chosen developer, what are the top games sorted by rating? | Defines a function top_old_games_ratings, creates old_developer_games dataframe of games older than 10 years for select developer, and sorts old_developer_games by pct_pos_total. (pandas) |
+| 1 | **Comprehensive Score:**  | Based on the results first 3 subquestions, what is a comprehensive score out of a 100 of whether a game developer should continue developer support/make a remastered version of an old game? (pandas) |
 | 2 | **Qualitative Analysis:** Of games older than 10 years for a chosen developer, what are the top games sorted by average playtime hours? | Defines a function top_old_games_playtime and sorts old_developer_games by avg_playtime_hours. (pandas) |
 
 
