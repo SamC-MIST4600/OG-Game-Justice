@@ -58,7 +58,7 @@ For game_developer = "Valve"
 131  Counter-Strike: Source      Valve          2004                84.1
 5           Team Fortress 2      Valve          2007                 0.0
 ```
-*Concluding Question 1* Based on the results first 3 subquestions, what is a comprehensive score out of a 100 of whether a game developer should continue developer support/make a remastered version of an old game?
+*Concluding Question 1:* Based on the results first 3 subquestions, what is a comprehensive score out of a 100 of whether a game developer should continue developer support/make a remastered version of an old game?
 ``` 
                        name  Game_Score
 131  Counter-Strike: Source        80.0
@@ -66,7 +66,7 @@ For game_developer = "Valve"
 2                    Dota 2        60.0
 5           Team Fortress 2        50.0
 ```
-*Concluding Question 2* Using Gemini LLM to provide a qualitative pro and con to the top 3 games by comprehensive score for a chosen game developer.
+*Concluding Question 2:* Using Gemini LLM to provide a qualitative pro and con to the top 3 games by comprehensive score for a chosen game developer.
 ``` 
 **Counter-Strike: Source:** While updates could modernize its physics and graphics, doing so would alienate the purist community that cherishes its classic gameplay; Valve should leave the game as is.
 
@@ -76,7 +76,12 @@ For game_developer = "Valve"
 ```
 
 ## AI Use Disclosure
-Coming soon
+- **I used AI tools:** Yes
+- **Tools:** ChatGBT
+- **What I asked:** to draft the notebook's code and help with explanations of code.
+- **What I added, changed, or fixed in the AI's output:** Can see all assistence with AI on this google coolab sheet:
+- **What I designed and wrote entirely myself:** The project idea and all the subquestions, AI only helped me with writing code, explaining errors in code, and explaining the functionality of the code.
+- **I understand every line of code I am submitting:** Yes
 
 ## Author
 Sam C
