@@ -47,20 +47,34 @@ The [Steam Games Dataset](https://www.kaggle.com/datasets/artermiloff/steam-game
 Never type your Gemini key into the notebook: this repository is public.
 
 ## Example output
+For game_developer = "Valve"
+
 *Subquestion 2:* Of games that are older than 10 years for a game developer, what are the top games by average playtime?
 
 ```
-game_developer = "Valve"
                        name developers  release_year  avg_playtime_hours
 2                    Dota 2      Valve          2013               717.2
 0          Counter-Strike 2      Valve          2012               553.2
 131  Counter-Strike: Source      Valve          2004                84.1
 5           Team Fortress 2      Valve          2007                 0.0
 ```
-*Class __init___:* Based upon the 3 subquestions what is a rating out of 10 to remaster/continue development of Arma 3?
+*Concluding Question 1* Based on the results first 3 subquestions, what is a comprehensive score out of a 100 of whether a game developer should continue developer support/make a remastered version of an old game?
 ``` 
-8.4
+                       name  Game_Score
+131  Counter-Strike: Source        80.0
+0          Counter-Strike 2        60.0
+2                    Dota 2        60.0
+5           Team Fortress 2        50.0
 ```
+*Concluding Question 2* Using Gemini LLM to provide a qualitative pro and con to the top 3 games by comprehensive score for a chosen game developer.
+``` 
+**Counter-Strike: Source:** While updates could modernize its physics and graphics, doing so would alienate the purist community that cherishes its classic gameplay; Valve should leave the game as is.
+
+**Counter-Strike 2:** Continual updates are essential to fix lingering performance bugs and optimize netcode, so Valve must actively support and refine it to maintain its competitive integrity.
+
+**Dota 2:** Ongoing patches and hero reworks keep the meta fresh and the esports scene thriving, meaning continuous developer support is vital for its long-term survival.
+```
+
 ## AI Use Disclosure
 Coming soon
 
