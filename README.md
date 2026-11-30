@@ -30,7 +30,7 @@ My app answers three questions:
 
 With the insights from the three subquestions I answer 2 concluding questions (for grading purposes treat these as just extra subquestions, I include my class __init__ and Gemini LLM API in these questions):
 
-| # | Concluding Question | What it Asks? |
+| # | Concluding Sub-Question | What it Asks? |
 |---|---|---|
 | 1 | **Comprehensive Score:** | Based on the results first 3 subquestions, what is a comprehensive score out of a 100 of whether a game developer should continue developer support/make a remastered version of an old game? (pandas) |
 | 2 | **Qualitative Analysis:** | Uses Gemini LLM API to provide a qualitative pro and con to the top 3 games by comprehensive score for a chosen game developer. (pandas) (Gemini)|
@@ -64,7 +64,7 @@ For `game_developer = "Valve"`
 131  Counter-Strike: Source      Valve          2004                84.1
 5           Team Fortress 2      Valve          2007                 0.0
 ```
-*Concluding Question 1:* Based on the results first 3 subquestions, what is a comprehensive score out of a 100 of whether a game developer should continue developer support/make a remastered version of an old game?
+*Concluding Sub-Question 1:* Based on the results first 3 subquestions, what is a comprehensive score out of a 100 of whether a game developer should continue developer support/make a remastered version of an old game?
 ``` 
                        name  Game_Score
 131  Counter-Strike: Source        80.0
@@ -72,7 +72,7 @@ For `game_developer = "Valve"`
 2                    Dota 2        60.0
 5           Team Fortress 2        50.0
 ```
-*Concluding Question 2:* Using Gemini LLM to provide a qualitative pro and con to the top 3 games by comprehensive score for a chosen game developer.
+*Concluding Sub-Question 2:* Using Gemini LLM to provide a qualitative pro and con to the top 3 games by comprehensive score for a chosen game developer.
 ``` 
 **Counter-Strike: Source:** While updates could modernize its physics and graphics, doing so would alienate the purist community that cherishes its classic gameplay; Valve should leave the game as is.
 
