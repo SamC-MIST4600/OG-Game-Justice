@@ -42,34 +42,20 @@ The [Steam Games Dataset](https://www.kaggle.com/datasets/artermiloff/steam-game
 2. Put `steam_games.csv` (in this repository) in your Google Drive, in the same folder as the notebook.
 3. Get a free Gemini API key at [aistudio.google.com](https://aistudio.google.com) (use a personal Gmail account). In Colab, click the key icon on the left (Secrets), add a secret named `GOOGLE_API_KEY` with your key as its value, and turn on **Notebook access**.
 4. Choose **Runtime → Run all**. Allow access to Google Drive when Colab asks.
-5. To change the developer you wish to find information for simply 
+5. To change the game developer for the subquestions or concluding questions, simply type in the game developer name into the variable `game_developer`.
 
 Never type your Gemini key into the notebook: this repository is public.
 
 ## Example output
-*Subquestion 2:* Of the games that are older than 10 years what are the top twenty by ratings?
+*Subquestion 2:* Of games that are older than 10 years for a game developer, what are the top games by average playtime?
 
-```                                 name  release_year  pct_pos_total
-6                            Terraria          2011             97
-17             Euro Truck Simulator 2          2012             97
-45      The Binding of Isaac: Rebirth          2014             97
-48                       BeamNG.drive          2015             97
-203                     Hotline Miami          2012             97
-125            Mount & Blade: Warband          2010             97
-278                    Papers, Please          2013             97
-301                        Dishonored          2012             97
-352              BattleBlock Theater®          2014             97
-350  South Park™: The Stick of Truth™          2014             97
-605                 The Wolf Among Us          2013             97
-632                          The Room          2014             97
-395                  The Walking Dead          2012             97
-893                     Super Hexagon          2012             97
-950                          Fran Bow          2015             97
-967     Stronghold Crusader HD (2012)          2013             97
-878                   The Expendabros          2014             97
-677                         Duck Game          2015             97
-388                          Broforce          2015             97
-68                          Undertale          2015             96
+```
+game_developer = "Valve"
+                       name developers  release_year  avg_playtime_hours
+2                    Dota 2      Valve          2013               717.2
+0          Counter-Strike 2      Valve          2012               553.2
+131  Counter-Strike: Source      Valve          2004                84.1
+5           Team Fortress 2      Valve          2007                 0.0
 ```
 *Class __init___:* Based upon the 3 subquestions what is a rating out of 10 to remaster/continue development of Arma 3?
 ``` 
