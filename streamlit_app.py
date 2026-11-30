@@ -1,3 +1,4 @@
+
 import streamlit as st
 import pandas as pd
 
@@ -184,35 +185,64 @@ else:
 
     st.divider()
     st.subheader("🔎 Search for Your Favorite Game")
-    st.caption("Enter the game's full name exactly as it appears on Steam.")
+    st.caption("Search for any game in the Steam dataset, regardless of developer.")
 
-    search_term = st.text_input("Full game name")
+    search_term = st.text_input("Game name")
 
     if search_term:
-        matching_games = scored_games[
-            scored_games["name"].str.casefold()
+        matching_games = games[
+            games["name"].str.casefold()
             == search_term.strip().casefold()
-        ]
+        ].copy()
 
         if matching_games.empty:
-            st.info(
-                f"No exact match found for {developer}. Check the full Steam "
-                "name and make sure the game is in this developer's list."
-            )
+            st.info("Game not found in the Steam dataset.")
+
         else:
-            st.dataframe(
-                matching_games[
-                    ["name", "release_year", "comprehensive_score"]
-                ].rename(
-                    columns={
-                        "name": "Game Name",
-                        "release_year": "Release Year",
-                        "comprehensive_score": "Comprehensive Score (out of 100)",
-                    }
-                ),
-                hide_index=True,
-                use_container_width=True,
+            matching_games["release_year"] = pd.to_numeric(
+                matching_games["release_year"], errors="coerce"
             )
+
+            matching_games["revenue_est"] = (
+                matching_games["price"] * matching_games["owners_low"]
+            )
+
+            matching_games = matching_games[
+                matching_games["release_year"].notna()
+            ]
+
+            old_matching_games = matching_games[
+                matching_games["release_year"] < cutoff_year
+            ].copy()
+
+            if old_matching_games.empty:
+                st.info(
+                    "This game isn't old enough to qualify for OG Game Justice yet!"
+                )
+
+            else:
+                old_matching_games["comprehensive_score"] = (
+                    normalized_rank(old_matching_games["pct_pos_total"]) * 40
+                    + normalized_rank(old_matching_games["avg_playtime_hours"]) * 40
+                    + normalized_rank(old_matching_games["revenue_est"]) * 20
+                )
+
+                st.success("This game qualifies for OG Game Justice!")
+
+                st.dataframe(
+                    old_matching_games[
+                        ["name", "developers", "release_year", "comprehensive_score"]
+                    ].rename(
+                        columns={
+                            "name": "Game Name",
+                            "developers": "Developer",
+                            "release_year": "Release Year",
+                            "comprehensive_score": "Comprehensive Score (out of 100)",
+                        }
+                    ),
+                    hide_index=True,
+                    use_container_width=True,
+                )
 
 st.divider()
 st.subheader("Thanks for visiting! 👋")
