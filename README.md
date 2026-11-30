@@ -22,7 +22,13 @@ My app answers three questions:
 | 2 | **Average Playtime Hours:** Of games older than 10 years for a chosen developer, what are the top games sorted by average playtime hours? | Defines a function top_old_games_playtime and sorts old_developer_games by avg_playtime_hours. (pandas) |
 | 3 | **Revenue:** Of games older than 10 years for a chosen developer, what are the top games sorted by average playtime hours? | Defines a function top_old_games_playtime, creates new column "revenue_est" from game sale price and number of owners, sorts by revenue_est. (pandas) |
 
-With the insights from the three subquestions I answer 2 concluding questions.
+With the insights from the three subquestions I answer 2 concluding questions:
+| # | Concluding Question | How the app answers it |
+|---|---|---|
+| 1 | **Comprehensive Score:** Of games older than 10 years for a chosen developer, what are the top games sorted by rating? | Defines a function top_old_games_ratings, creates old_developer_games dataframe of games older than 10 years for select developer, and sorts old_developer_games by pct_pos_total. (pandas) |
+| 2 | **Qualitative Analysis:** Of games older than 10 years for a chosen developer, what are the top games sorted by average playtime hours? | Defines a function top_old_games_playtime and sorts old_developer_games by avg_playtime_hours. (pandas) |
+
+
 ## Data
 The [Steam Games Dataset](https://www.kaggle.com/datasets/artermiloff/steam-games-dataset) on Kaggle, collected in March 2025. The dataset is shared under the MIT License by its creator, artermiloff. This repo uses `steam_games.csv`, a smaller file made for the course: the 1,000 games with the most reviews.
 
