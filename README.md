@@ -38,7 +38,13 @@ The [Steam Games Dataset](https://www.kaggle.com/datasets/artermiloff/steam-game
 - [Google Gemini API](https://ai.google.dev/) through the `google-genai` library
 
 ## How to run it
-Coming soon
+1. Click **Open in Colab** above, or open `OG_Game_Justice.ipynb` from this repository in [Google Colab](https://colab.research.google.com).
+2. Put `steam_games.csv` (in this repository) in your Google Drive, in the same folder as the notebook.
+3. Get a free Gemini API key at [aistudio.google.com](https://aistudio.google.com) (use a personal Gmail account). In Colab, click the key icon on the left (Secrets), add a secret named `GOOGLE_API_KEY` with your key as its value, and turn on **Notebook access**.
+4. Choose **Runtime → Run all**. Allow access to Google Drive when Colab asks.
+5. To change the developer you wish to find information for simply 
+
+Never type your Gemini key into the notebook: this repository is public.
 
 ## Example output
 *Subquestion 2:* Of the games that are older than 10 years what are the top twenty by ratings?
