@@ -78,9 +78,15 @@ else:
         )
 
     st.subheader("Comprehensive Score")
-    st.write(
-        "The score is out of 100: ratings count for 40%, average playtime "
-        "for 40%, and estimated revenue for 20%."
+
+    st.info(
+        "This score compares a developer's older games with one another; it is "
+        "not a percentage chance of success. Each game earns points based on "
+        "how it ranks for positive reviews (40 points), average playtime "
+        "(40 points), and estimated revenue (20 points). A higher score means "
+        "the game performs better overall across these measures compared with "
+        "the developer's other eligible games. The score can help guide "
+        "decisions, but it does not guarantee that a remaster will be successful."
     )
 
     old_games["comprehensive_score"] = (
