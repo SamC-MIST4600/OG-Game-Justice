@@ -84,9 +84,9 @@ For `game_developer = "Valve"`
 ## AI Use Disclosure
 - **I used AI tools:** Yes
 - **Tools:** ChatGBT, OpenAI's GPT-6 Luna
-- **What I asked:** to draft the notebook's code and help with explanations of code. Used to write code and trouble-shoot errors for Streamlit Web App.
+- **What I asked:** to draft the notebook's code, help with explanations of code, and to analysis the dataset for final recomendations. Used to write code and trouble-shoot errors for Streamlit Web App.
 - **What I added, changed, or fixed in the AI's output:** Can see 
-- **What I designed and wrote entirely myself:** The project idea and all the subquestions, AI only helped me with writing certain parts of code which I struggled to write on my own, explaining errors in code, and explaining the functionality of the code.
+- **What I designed and wrote entirely myself:** The project idea and all the subquestions, AI mostly helped me with writing certain parts of code which I struggled to write on my own, explaining errors in code, and explaining the functionality of the code.
 - **I understand every line of code I am submitting:** Yes
 
 ## Author
