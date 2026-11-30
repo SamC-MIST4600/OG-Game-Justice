@@ -1,6 +1,5 @@
 import streamlit as st
 import pandas as pd
-from google import genai
 
 st.set_page_config(page_title="OG Game Justice")
 st.title("OG Game Justice")
@@ -104,47 +103,3 @@ else:
         ),
         hide_index=True,
     )
-
-    st.subheader("Qualitative Analysis")
-    st.write("Ask Gemini for pros, cons, and a recommendation for the top three games.")
-
-    if st.button("Generate Gemini Analysis"):
-        try:
-            api_key = st.secrets["GOOGLE_API_KEY"]
-        except (KeyError, FileNotFoundError):
-            st.error(
-                "Gemini API key not found. Add GOOGLE_API_KEY to "
-                ".streamlit/secrets.toml, then restart the app."
-            )
-        else:
-            top_games = scored_games.head(3)
-            game_details = top_games[
-                [
-                    "name",
-                    "release_year",
-                    "comprehensive_score",
-                    "pct_pos_total",
-                    "avg_playtime_hours",
-                    "revenue_est",
-                ]
-            ].to_string(index=False)
-
-            prompt = f"""
-            For these top games by {developer}, give one sentence per game,
-            no more than 50 words. Include a pro and a con of continued developer
-            support or a remaster, then give a final recommendation.
-
-            Game data:
-            {game_details}
-            """
-
-            client = genai.Client(api_key=api_key)
-            response = client.models.generate_content(
-                model="gemini-flash-lite-latest",
-                contents=prompt,
-            )
-
-            if response.text:
-                st.markdown(response.text)
-            else:
-                st.warning("Gemini did not return an analysis. Please try again.")
