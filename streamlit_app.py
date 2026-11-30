@@ -1,4 +1,3 @@
-
 import streamlit as st
 import pandas as pd
 
@@ -217,7 +216,7 @@ else:
 
             if old_matching_games.empty:
                 st.info(
-                    "This game isn't old enough to qualify for OG Game Justice yet!"
+                    "This game isn't old enough to make the cut for OG Game Justice yet!"
                 )
 
             else:
@@ -227,7 +226,7 @@ else:
                     + normalized_rank(old_matching_games["revenue_est"]) * 20
                 )
 
-                st.success("This game qualifies for OG Game Justice!")
+                st.success("This game is old enough to make the cut!")
 
                 st.dataframe(
                     old_matching_games[
