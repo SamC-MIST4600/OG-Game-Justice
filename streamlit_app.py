@@ -25,7 +25,7 @@ else:
     st.subheader(f"Old Games by {developer}")
 
     ratings_tab, playtime_tab, revenue_tab = st.tabs(
-        ["Top Ratings", "Most Playtime", "Revenue"]
+        ["Highest Ratings", "Average Playtime Hours", "Estimated Revenue"]
     )
 
     with ratings_tab:
@@ -33,7 +33,13 @@ else:
             "pct_pos_total", ascending=False
         ).head(20)
         st.dataframe(
-            result[["name", "release_year", "pct_pos_total"]],
+            result[["name", "release_year", "pct_pos_total"]].rename(
+                columns={
+                    "name": "Game Name",
+                    "release_year": "Release Year",
+                    "pct_pos_total": "Positive Reviews (%)",
+                }
+            ),
             hide_index=True,
         )
 
@@ -42,7 +48,13 @@ else:
             "avg_playtime_hours", ascending=False
         ).head(20)
         st.dataframe(
-            result[["name", "release_year", "avg_playtime_hours"]],
+            result[["name", "release_year", "avg_playtime_hours"]].rename(
+                columns={
+                    "name": "Game Name",
+                    "release_year": "Release Year",
+                    "avg_playtime_hours": "Average Playtime Hours",
+                }
+            ),
             hide_index=True,
         )
 
@@ -51,6 +63,12 @@ else:
             "revenue_est", ascending=False
         ).head(20)
         st.dataframe(
-            result[["name", "release_year", "price", "owners_low", "revenue_est"]],
+            result[["name", "release_year", "revenue_est"]].rename(
+                columns={
+                    "name": "Game Name",
+                    "release_year": "Release Year",
+                    "revenue_est": "Estimated Revenue ($)",
+                }
+            ),
             hide_index=True,
         )
