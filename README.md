@@ -6,7 +6,8 @@ A python app helps Game Developers decide which old games deserve continued upda
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/eunsol-cho-uga/family-game-night-picker/blob/main/family_game_night_picker.ipynb)
 
-https://og-game-justice-ok4lvrgqkbjhurdijl3du6.streamlit.app/#comprehensive-score
+[![Open In Web](https://og-game-justice-ok4lvrgqkbjhurdijl3du6.streamlit.app/#comprehensive-score)
+
 
 ## Problem
 Many game developers suffer from scarcity. Studios only have so many engineers and storage capacity, because of this many old games, despite their popularity lose developer support.
