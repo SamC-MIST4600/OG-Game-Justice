@@ -103,3 +103,20 @@ else:
         ),
         hide_index=True,
     )
+
+    st.subheader("Remaster Vote")
+
+    game_to_vote_for = st.selectbox(
+        "Which game should be remastered?",
+        scored_games["name"].tolist(),
+    )
+
+    vote_key = f"remaster_votes_{developer}_{game_to_vote_for}"
+
+    if vote_key not in st.session_state:
+        st.session_state[vote_key] = 0
+
+    if st.button("Vote for a remaster"):
+        st.session_state[vote_key] += 1
+
+    st.metric("Votes for this game", st.session_state[vote_key])
