@@ -1,13 +1,49 @@
 import streamlit as st
 import pandas as pd
 
-st.set_page_config(page_title="OG Game Justice")
-st.title("OG Game Justice")
+st.set_page_config(
+    page_title="OG Game Justice",
+    page_icon="🎮",
+    layout="wide",
+)
+
+st.markdown(
+    """
+    <style>
+    .hero {
+        padding: 1.5rem 2rem;
+        border-radius: 18px;
+        color: white;
+        background: linear-gradient(115deg, #253b80, #4876d1);
+        margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+        color: white;
+        margin: 0;
+    }
+    .hero p {
+        color: #edf2ff;
+        margin: 0.5rem 0 0;
+        font-size: 1.05rem;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
+st.markdown(
+    """
+    <div class="hero">
+        <h1>🎮 OG Game Justice</h1>
+        <p>Helping great older games get the support they deserve.</p>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
 
 st.write(
-    "OG Game Justice helps game developers decide which older games may deserve "
-    "continued support or a remaster. It compares games using positive review "
-    "percentage, average playtime, and estimated revenue."
+    "Explore older games by developer and compare their ratings, average "
+    "playtime, and estimated revenue to help decide which may deserve a remaster."
 )
 
 games = pd.read_csv("steam_games (1).csv")
@@ -17,25 +53,28 @@ eligible_games = games[games["release_year"] < cutoff_year]
 developers = sorted(eligible_games["developers"].dropna().unique())
 
 if not developers:
-    st.write("No developers have games older than 10 years.")
+    st.info("No developers have games older than 10 years.")
 else:
     developer = st.selectbox("Choose a game developer", developers)
 
     old_games = eligible_games[
         eligible_games["developers"] == developer
     ].copy()
+
     old_games["revenue_est"] = old_games["price"] * old_games["owners_low"]
 
-    st.subheader(f"Old Games by {developer}")
+    st.subheader(f"🕹️ Older Games by {developer}")
+    st.caption(f"Comparing {len(old_games)} eligible games.")
 
     ratings_tab, playtime_tab, revenue_tab = st.tabs(
-        ["Highest Ratings", "Average Playtime Hours", "Estimated Revenue"]
+        ["⭐ Highest Ratings", "⏱️ Average Playtime Hours", "💰 Estimated Revenue"]
     )
 
     with ratings_tab:
         result = old_games.sort_values(
             "pct_pos_total", ascending=False
         ).head(20)
+
         st.dataframe(
             result[["name", "release_year", "pct_pos_total"]].rename(
                 columns={
@@ -45,12 +84,14 @@ else:
                 }
             ),
             hide_index=True,
+            use_container_width=True,
         )
 
     with playtime_tab:
         result = old_games.sort_values(
             "avg_playtime_hours", ascending=False
         ).head(20)
+
         st.dataframe(
             result[["name", "release_year", "avg_playtime_hours"]].rename(
                 columns={
@@ -60,12 +101,14 @@ else:
                 }
             ),
             hide_index=True,
+            use_container_width=True,
         )
 
     with revenue_tab:
         result = old_games.sort_values(
             "revenue_est", ascending=False
         ).head(20)
+
         st.dataframe(
             result[["name", "release_year", "revenue_est"]].rename(
                 columns={
@@ -75,16 +118,19 @@ else:
                 }
             ),
             hide_index=True,
+            use_container_width=True,
         )
 
-    st.subheader("Comprehensive Score")
+    st.divider()
+    st.subheader("🏆 Comprehensive Score")
 
     st.info(
-        "This score is a recommendation based on the three criteria. A score "
-        "closer to 100 means a stronger case for a remaster; a score closer to "
-        "0 means a weaker case. Ratings make up 40 points, average playtime "
-        "40 points, and estimated revenue 20 points. The score compares this "
-        "developer's older games and is not a guarantee of success."
+        "The score recommends how strongly a game may deserve a remaster, "
+        "based on these three criteria. A score closer to 100 means a stronger "
+        "case; a score closer to 0 means a weaker case. Positive reviews count "
+        "for 40 points, average playtime for 40 points, and estimated revenue "
+        "for 20 points. Scores compare games by the selected developer and are "
+        "not a guarantee of success."
     )
 
     def normalized_rank(series):
@@ -115,9 +161,11 @@ else:
             }
         ),
         hide_index=True,
+        use_container_width=True,
     )
 
-    st.subheader("Remaster Vote")
+    st.divider()
+    st.subheader("🗳️ Remaster Vote")
 
     game_to_vote_for = st.selectbox(
         "Which game should be remastered?",
@@ -129,13 +177,14 @@ else:
     if vote_key not in st.session_state:
         st.session_state[vote_key] = 0
 
-    if st.button("Vote for a remaster"):
+    if st.button("👍 Vote for a remaster"):
         st.session_state[vote_key] += 1
 
-    st.metric("Votes for this game", st.session_state[vote_key])
+    st.metric("Votes for this game in your session", st.session_state[vote_key])
 
-    st.subheader("Search for Your Favorite Game")
-    st.caption("Enter the game's full name as it appears on Steam.")
+    st.divider()
+    st.subheader("🔎 Search for Your Favorite Game")
+    st.caption("Enter the game's full name exactly as it appears on Steam.")
 
     search_term = st.text_input("Full game name")
 
@@ -148,7 +197,7 @@ else:
         if matching_games.empty:
             st.info(
                 f"No exact match found for {developer}. Check the full Steam "
-                "name and make sure the game is in the selected developer's list."
+                "name and make sure the game is in this developer's list."
             )
         else:
             st.dataframe(
@@ -162,8 +211,9 @@ else:
                     }
                 ),
                 hide_index=True,
+                use_container_width=True,
             )
 
-st.markdown("---")
-st.subheader("Thank You!")
-st.write("Thank you for visiting OG Game Justice and checking out my project!")
+st.divider()
+st.subheader("Thanks for visiting! 👋")
+st.write("Thanks for checking out OG Game Justice and my project!")
