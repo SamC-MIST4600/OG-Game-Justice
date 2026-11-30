@@ -1,6 +1,5 @@
 import streamlit as st
 import pandas as pd
-from google import genai
 
 st.set_page_config(page_title="OG Game Justice")
 st.title("OG Game Justice")
@@ -81,6 +80,10 @@ else:
         )
 
     st.subheader("Comprehensive Score")
+    st.write(
+        "The score is out of 100: ratings count for 40%, average playtime "
+        "for 40%, and estimated revenue for 20%."
+    )
 
     old_games["comprehensive_score"] = (
         old_games["pct_pos_total"].rank(pct=True) * 40
@@ -90,11 +93,6 @@ else:
 
     scored_games = old_games.sort_values(
         "comprehensive_score", ascending=False
-    )
-
-    st.write(
-        "The score is out of 100: ratings count for 40%, average playtime "
-        "for 40%, and estimated revenue for 20%."
     )
 
     st.dataframe(
@@ -107,47 +105,3 @@ else:
         ),
         hide_index=True,
     )
-
-    st.subheader("Qualitative Analysis")
-
-    top_games = scored_games.head(3)
-
-    if st.button("Generate Gemini Analysis"):
-        try:
-            api_key = st.secrets["GOOGLE_API_KEY"]
-        except (KeyError, FileNotFoundError):
-            st.warning(
-                "Add your Gemini API key as GOOGLE_API_KEY in "
-                ".streamlit/secrets.toml to use this feature."
-            )
-        else:
-            game_details = top_games[
-                [
-                    "name",
-                    "release_year",
-                    "comprehensive_score",
-                    "pct_pos_total",
-                    "avg_playtime_hours",
-                    "revenue_est",
-                ]
-            ].to_string(index=False)
-
-            prompt = f"""
-            For the following top games by {developer}, give one sentence per game
-            (50 words maximum) describing a pro and a con of continued developer
-            support or a remaster, then give a final recommendation.
-
-            Game data:
-            {game_details}
-            """
-
-            client = genai.Client(api_key=api_key)
-            response = client.models.generate_content(
-                model="gemini-flash-lite-latest",
-                contents=prompt,
-            )
-
-            if response.text:
-                st.markdown(response.text)
-            else:
-                st.warning("Gemini did not return an analysis. Please try again.")
