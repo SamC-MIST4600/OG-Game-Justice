@@ -8,6 +8,7 @@ A python app helps Game Developers decide which old games deserve continued upda
 
 ## Streamlit Web App (Extra Credit)
 Here is the link to my Streamlit Web App:
+
 https://og-game-justice-ok4lvrgqkbjhurdijl3du6.streamlit.app/#comprehensive-score
 
 
